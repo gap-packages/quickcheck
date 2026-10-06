@@ -94,7 +94,12 @@ The currently allowed argument types for QuickCheck are:
 * IsPerm : A permutation
 * IsTransformation : A transformation
 * IsPartialPerm : A partial permutation
-* IsPermGroup : A permutation group
+* IsPermGroup : A permutation group, from a mixture of the families below, on random points
+
+* QC_TransitivePermGroup : A transitive group from the library
+* QC_PrimitivePermGroup : A primitive group from the library
+* QC_ImprimitivePermGroup : A transitive imprimitive group
+* QC_IntransitivePermGroup : A direct product of two groups on disjoint points
 
 * IsDigraph : A digraph (requires the Digraph package)
 
@@ -111,6 +116,13 @@ There are also ways of defining lists or sets of arguments, recursively:
 * QC_SetOf(x) : A (possibly empty) set of items of type x
 * QC_PairOf(x) : A pair of items of type x
 * QC_FixedLengthListOf(x, len) : A list of length len of items of type x
+
+and of related permutation groups:
+
+* QC_SubgroupPairOf(x) : A group of type x and a subgroup of it
+* QC_PermGroupPairOf(x) : A group of type x and another group related to it in one of several ways
+* QC_ConjugatePairOf(x) : A group of type x and a conjugate of it
+* QC_OnRandomPoints(x) : A group of type x moved onto random points
 
 In some cases this may not be sufficient, for example an algorithm may require an integer which is not prime. The function can return the special value QC_Skip, which skips this test. If too many tests are skipped, the tester will eventually stop generating new arguments. For example, if we want to check the AlternatingGroup(n) is a strict subgroup of the SymmetricGroup(n) for n > 2.
 

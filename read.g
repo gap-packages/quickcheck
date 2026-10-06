@@ -5,3 +5,4 @@
 #
 ReadPackage( "quickcheck", "gap/quickcheck.gi");
 ReadPackage( "quickcheck", "gap/generators.g");
+ReadPackage( "quickcheck", "gap/permgroups.g");

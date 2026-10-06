@@ -15,5 +15,10 @@ gap> QC_Check([QC_ListOf(QC_PairOf(IsPosInt))],
 >             l -> ForAll(l, p -> Length(p) = 2 and ForAll(p, IsPosInt)));
 true
 
+# doc/_Chapter_Functionality.xml:241-245
+gap> QC_Check([QC_SubgroupPairOf(QC_ImprimitivePermGroup)],
+>             p -> IsSubgroup(p[1], p[2]));
+true
+
 #
 gap> STOP_TEST("quickcheck02.tst", 1);

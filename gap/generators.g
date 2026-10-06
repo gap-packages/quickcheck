@@ -22,21 +22,7 @@ QC_RegisterFilterGen(IsRat, {rg,limit} -> Random(rg, [-limit..limit])/Random(rg,
 QC_RegisterFilterGen(IsPosRat, {rg,limit} -> Random(rg, [1..limit])/Random(rg,[1..limit]));
 QC_RegisterFilterGen(IsNegRat, {rg,limit} -> Random(rg, [-limit..-1])/Random(rg,[1..limit]));
 
-# TODO: Improve greatly
-QC_RegisterFilterGen(IsPermGroup, function(rg, limit)
-    local size, ret;
-    size := Random(rg, [1..limit]);
-    if size = 1 then
-        ret := SymmetricGroup(1);
-    elif Random(rg, [1..5]) = 1 then
-        ret := PrimitiveGroup(size, Random(rg, [1..NrPrimitiveGroups(size)]));
-    else
-        ret := TransitiveGroup(size, Random(rg, [1..NrTransitiveGroups(size)]));
-    fi;
-
-    # Want to remove name, for useful printing
-    return Group(GeneratorsOfGroup(ret),());
-end);
+# The generator for IsPermGroup is in permgroups.g
 
 
 
