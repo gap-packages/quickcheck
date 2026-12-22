@@ -60,7 +60,7 @@ false
 
 No, unfortunately not! You may be surprised it took until test 97 to find this bug (you may also get different results). This is because QuickCheck starts by making many very small tests, which are fast to execute (finding this bad example takes less than a tenth of a second).
 
-In some cases, the inputs given might not make sense for the function we are testing. For example, imagine we want to test if $b*(a/b) = a$. This statement isn't valid for $b=0$. We can skip invalid values by return the special value `QC_Skip`.
+In some cases, the inputs given might not make sense for the function we are testing. For example, imagine we want to test if $b*(a/b) = a$. This statement isn't valid for $b=0$. We can skip invalid values by returning the special value `QC_Skip`.
 
 @BeginExampleSession
 gap> checkDiv := function(a,b)
@@ -134,7 +134,7 @@ true
 
 QuickCheck takes a list of the arguments for the function to be tested, so it needs to know how to generate values of any given type. There is a built-in list of types and new ones can be easily added.
 
-All value generators are a function which takes two arguments -- the first is a RandomSource, and the second is a positive integer representing the maximum "size" of the value created (each type can choose how to interpret this).
+All value generators are functions which take two arguments -- the first is a RandomSource, and the second is a positive integer representing the maximum "size" of the value created (each type can choose how to interpret this).
 
 For example, here are generators for a positive integer and a permutation.
 
